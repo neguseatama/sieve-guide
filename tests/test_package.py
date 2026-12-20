@@ -73,6 +73,10 @@ class TestInstalledWheel(unittest.TestCase):
 
     @classmethod
     def venv_python(cls):
+        # the venv's executable: Scripts\python.exe on Windows, bin/python
+        # elsewhere (os.name == "nt" / sys.platform == "win32")
+        if os.name == "nt" or sys.platform == "win32":
+            return str(cls.venv_dir / "Scripts" / "python.exe")
         return str(cls.venv_dir / "bin" / "python")
 
     def test_the_declared_dependencies(self):
@@ -81,7 +85,7 @@ class TestInstalledWheel(unittest.TestCase):
              "import importlib.metadata as m; "
              "print('\\n'.join(m.metadata('sieve-guide')"
              ".get_all('Requires-Dist')))"],
-            capture_output=True, text=True, check=True, timeout=120)
+            capture_output=True, encoding="utf-8", check=True, timeout=120)
         runtime = [line for line in proc.stdout.splitlines()
                    if line.strip() and 'extra == "test"' not in line]
         self.assertEqual(_normalized_requires(runtime), _REQUIRES_DIST)
@@ -89,7 +93,7 @@ class TestInstalledWheel(unittest.TestCase):
     def test_self_check_passes_from_the_venv(self):
         proc = subprocess.run(
             [self.venv_python(), "-m", "sieve_guide", "--self-check"],
-            capture_output=True, text=True, timeout=300)
+            capture_output=True, encoding="utf-8", timeout=300)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
 
     def test_both_scenarios_match_the_fixed_bytes_in_both_languages(self):
@@ -102,7 +106,7 @@ class TestInstalledWheel(unittest.TestCase):
                         [self.venv_python(), "-m", "sieve_guide",
                          "run", scenario_id, "--out", str(out),
                          "--lang", lang],
-                        capture_output=True, text=True, timeout=1200)
+                        capture_output=True, encoding="utf-8", timeout=1200)
                     self.assertEqual(proc.returncode, 0,
                                      proc.stdout[-2000:] + proc.stderr)
                     self.assertEqual(_tree(out), _EXPECTED[scenario_id])

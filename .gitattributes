@@ -1,0 +1,9 @@
+# The bytes of the shipped files are observable: the tests pin the
+# outputs with sha256 over the bundled sample's bytes, so a checkout
+# must return the same bytes on every OS.  The files are normalized on
+# commit and always checked out with LF, never with CRLF (a CRLF
+# checkout would change every output hash and fail the byte tests).
+* text=auto eol=lf
+# the sample's one binary file (the redact step skips it and the seal
+# lists its bytes): keep it out of any line conversion on purpose
+*.png -text

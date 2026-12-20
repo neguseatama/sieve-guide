@@ -115,9 +115,12 @@ class TestMismatch(unittest.TestCase):
 class TestCommandLine(unittest.TestCase):
 
     def _run(self, *args):
+        # the child writes UTF-8 whatever the OS code page is (the
+        # command reconfigures its stdio), so the parent decodes UTF-8
+        # instead of the locale's ANSI code page on Windows
         return subprocess.run(
             [sys.executable, "-m", "sieve_guide", *args],
-            capture_output=True, text=True, timeout=600,
+            capture_output=True, encoding="utf-8", timeout=600,
             env={**__import__("os").environ, "PYTHONPATH": str(_ROOT)})
 
     def test_version(self):

@@ -129,7 +129,25 @@ def _shape_value(value, vocab) -> str:
     return _display_args([value], vocab)
 
 
+def _force_utf8_stdio() -> None:
+    """The output bytes are the same on every OS: the command writes
+    UTF-8 whatever code page the Windows console or pipe hands the
+    process (a charmap encoder would raise on the sample's Japanese
+    words and kill the command with exit 1).  The self-check does the
+    same; an embedded non-console stream has no reconfigure and stays
+    as it is."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is None:
+            continue
+        try:
+            reconfigure(encoding="utf-8")
+        except (ValueError, OSError):
+            continue
+
+
 def main(argv=None) -> int:
+    _force_utf8_stdio()
     parser = build_parser()
     args = parser.parse_args(argv)
     lang = i18n.normalize(args.lang)
