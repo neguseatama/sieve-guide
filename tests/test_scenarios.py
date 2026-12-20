@@ -112,5 +112,62 @@ class TestTexts(unittest.TestCase):
             self.assertEqual(findings, ["intro: key missing (ja)"])
 
 
+class TestJapaneseWords(unittest.TestCase):
+    """The bundled Japanese words carry no simplified-Chinese character
+    and no Chinese-style word (0.1.1).  Two layers: a character that
+    Japanese text does not use fails cp932, and the closed lists below
+    name the simplified characters that cp932 still encodes and the
+    Chinese-style words already found.  A new find joins its list."""
+
+    # simplified-Chinese-only characters that cp932 still encodes, with
+    # the Japanese form they stand in for
+    _FORBIDDEN_CHARS = {"收": "収", "无": "無", "并": "並",
+                        "后": "後", "个": "個"}
+
+    # Chinese-style words (their characters are Japanese): the word and
+    # what the guide's Japanese says instead
+    _FORBIDDEN_WORDS = {"収据": "処理記録"}
+
+    def _ja_strings(self):
+        root = scenarios.data_root()
+        rows = []
+        for path in sorted((root / "texts").glob("*.ja.json")):
+            for key, value in json.loads(
+                    path.read_text(encoding="utf-8")).items():
+                rows.append(("%s:%s" % (path.name, key), value))
+        for path in sorted((root / "scenarios").glob("*.json")):
+            title = json.loads(path.read_text(encoding="utf-8")) \
+                .get("title", {}).get("ja")
+            if title:
+                rows.append(("%s:title.ja" % path.name, title))
+        return rows
+
+    def test_no_simplified_character(self):
+        findings = []
+        for where, text in self._ja_strings():
+            for ch in text:
+                if ch in self._FORBIDDEN_CHARS:
+                    findings.append("%s: %s (the Japanese form is %s)"
+                                    % (where, ch,
+                                       self._FORBIDDEN_CHARS[ch]))
+                    continue
+                try:
+                    ch.encode("cp932")
+                except UnicodeEncodeError:
+                    findings.append("%s: %s (U+%04X, not a character "
+                                    "Japanese text uses)"
+                                    % (where, ch, ord(ch)))
+        self.assertEqual(findings, [])
+
+    def test_no_chinese_style_word(self):
+        findings = []
+        for where, text in self._ja_strings():
+            for word, instead in self._FORBIDDEN_WORDS.items():
+                if word in text:
+                    findings.append("%s: %s (say %s instead)"
+                                    % (where, word, instead))
+        self.assertEqual(findings, [])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

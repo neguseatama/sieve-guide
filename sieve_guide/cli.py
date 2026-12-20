@@ -115,9 +115,16 @@ def _cmd_show(scenario_id: str, lang: str) -> int:
                   % (index, words["show.show"], step.get("file", ""),
                      step.get("output", "-")))
         elif kind == "check":
+            # the check's equals may name an engine word ({crowd.status.
+            # satisfied}); show the actual word, not the unresolved key
+            # (without the engines' words the raw token stays)
+            equals = step.get("equals")
+            shown = equals
+            if vocab and isinstance(equals, str):
+                shown = _shape_value(equals, vocab)
             print("%d. %s  %s == %s (%s)"
                   % (index, words["show.check"], step.get("key", "?"),
-                     repr(step.get("equals")),
+                     repr(shown),
                      text_words.get(step.get("label", ""), "")))
     return 0
 

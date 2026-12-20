@@ -142,6 +142,18 @@ class TestCommandLine(unittest.TestCase):
         self.assertIn("{sample}", proc.stdout)
         self.assertIn("totals.redactions == 7", proc.stdout)
 
+    def test_show_resolves_the_word_tokens_of_the_checks(self):
+        # the check steps' equals may name an engine word; show prints
+        # the actual word (0.1.1), not the unresolved {engine.group.word}
+        proc = self._run("show", "pre-publication-check")
+        self.assertEqual(proc.returncode, 0)
+        self.assertIn("status == 'satisfied'", proc.stdout)
+        self.assertIn("status == 'not_satisfied'", proc.stdout)
+        self.assertIn("kind == 'sieve-manifest'", proc.stdout)
+        self.assertNotIn("{crowd.status.satisfied}", proc.stdout)
+        self.assertNotIn("{crowd.status.not-satisfied}", proc.stdout)
+        self.assertNotIn("{seal.kind.manifest}", proc.stdout)
+
     def test_run_with_an_existing_folder_exits_2(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "out"

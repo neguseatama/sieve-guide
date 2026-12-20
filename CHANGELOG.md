@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [0.1.1] - 2026-12-20
+
+- Fixed: the pre-publication check's Japanese words say 処理記録 where they said the Chinese-style 収据, and the seal step's words follow the Tray's own Japanese screen (the page and the button say ファイル一覧を書き出す), so no simplified-Chinese character or Chinese-style word rides the bundled Japanese.
+- Added: the word test keeps the bundled Japanese texts free of simplified-Chinese characters and Chinese-style words (a character Japanese text does not use fails cp932; the simplified characters that cp932 still encodes and the words already found ride closed lists).
+- Fixed: `show` prints the check steps' word tokens resolved to the actual words (`{crowd.status.satisfied}` shows as `'satisfied'`); without the engines' words the raw token stays.
+
 ## [0.1.0] - 2026-12-20
 
 - Added: the tutorial command runs the two bundled scenarios on the fictional samples: `list` shows the scenarios, `show` prints the steps with the call shapes, `run` copies the sample into a new folder and walks the steps.
