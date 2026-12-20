@@ -67,7 +67,8 @@ class TestRuns(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "out"
             out.mkdir()
-            (out / "keep.txt").write_text("keep\n", encoding="utf-8")
+            (out / "keep.txt").write_text("keep\n", encoding="utf-8",
+                                          newline="\n")
             self.assertEqual(run_scenario("first-3-minutes", out), 2)
             self.assertEqual([path.name for path in out.iterdir()],
                              ["keep.txt"])
@@ -99,7 +100,7 @@ class TestMismatch(unittest.TestCase):
             target = root / "sample" / "welcome" / "notes" / "a.txt"
             target.write_text(
                 "鈴木一郎です。連絡は 090-1234-5678 まで。あと "
-                "090-0000-0001。\n", encoding="utf-8")
+                "090-0000-0001。\n", encoding="utf-8", newline="\n")
             out = Path(tmp) / "out"
             import io
             import contextlib
