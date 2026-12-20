@@ -5,8 +5,8 @@
 ## Build and test
 
 - Python >= 3.10（Crowd と同じ下限）。
-- 実行時の依存は `sieve-lens>=0.26.0,<1`、`sieve-redact>=0.13.0,<1`、
-  `sieve-crowd>=0.10.0,<1`、`sieve-tray>=2.33.0,<3` の 4 つ（extras なし）。
+- 実行時の依存は `sieve-lens>=0.26.0,<1`、`sieve-redact>=0.14.0,<1`、
+  `sieve-crowd>=0.11.0,<1`、`sieve-tray>=2.33.0,<3` の 4 つ（extras なし）。
   テストだけが pytest（`pip install ".[test]"` で入る）。
 - Test suite: `python -m pytest -v`。
 - Package build: `python -m build`。

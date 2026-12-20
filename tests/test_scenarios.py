@@ -12,9 +12,11 @@ _ROOT = Path(__file__).resolve().parent.parent
 
 class TestScenarioIds(unittest.TestCase):
 
-    def test_the_two_bundled_ids(self):
-        self.assertEqual(scenarios.scenario_ids(),
-                         ["first-3-minutes", "pre-publication-check"])
+    def test_the_bundled_ids(self):
+        self.assertEqual(
+            scenarios.scenario_ids(),
+            ["external-table-link", "first-3-minutes",
+             "office-hidden-content", "pre-publication-check"])
 
     def test_load_returns_steps(self):
         scenario = scenarios.load("first-3-minutes")
@@ -66,12 +68,29 @@ class TestValidate(unittest.TestCase):
         self.assertTrue(any("does not resolve" in finding
                             for finding in findings))
 
+    def test_sample_folder_names_the_sample(self):
+        # the header's sample value names the folder under data/sample/
+        # (0.2.0); the scenarios without one read welcome
+        self.assertEqual(
+            scenarios.sample_folder(scenarios.load("first-3-minutes")),
+            "welcome")
+        self.assertEqual(
+            scenarios.sample_folder(scenarios.load("pre-publication-check")),
+            "welcome")
+        self.assertEqual(
+            scenarios.sample_folder(scenarios.load("office-hidden-content")),
+            "office")
+        self.assertEqual(
+            scenarios.sample_folder(scenarios.load("external-table-link")),
+            "linkage")
+
     def test_sample_paths_of_the_bundled_scenarios(self):
-        sample_root = scenarios.data_root() / "sample" / "welcome"
+        root = scenarios.data_root() / "sample"
         for scenario_id in scenarios.scenario_ids():
+            scenario = scenarios.load(scenario_id)
             self.assertEqual(
                 scenarios.sample_paths_complete(
-                    scenarios.load(scenario_id), sample_root),
+                    scenario, root / scenarios.sample_folder(scenario)),
                 [], scenario_id)
 
 

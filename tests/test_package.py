@@ -1,7 +1,15 @@
 """The distribution test: the wheel installs into a fresh venv outside
-the repository, both scenarios run in both languages, every file of
+the repository, every scenario runs in both languages, every file of
 the output folders matches the fixed sha256 list, and the wheel
-metadata carries the declared dependencies."""
+metadata carries the declared dependencies.
+
+The dependency install puts the engines after the tray wheel on
+purpose: the tray wheel carries its own copies of the redact and the
+crowd modules at the same top-level paths, so a plain install order
+would leave the tray copies on disk and the newer engine releases
+would not run.  The floors in pyproject.toml name the releases whose
+bodies the scenarios fix.
+"""
 
 import hashlib
 import json
@@ -12,6 +20,8 @@ import tempfile
 import unittest
 import venv
 from pathlib import Path
+
+from sieve_guide import scenarios
 
 _ROOT = Path(__file__).resolve().parent.parent
 
@@ -33,8 +43,8 @@ def _normalized_requires(lines) -> list:
 
 _REQUIRES_DIST = sorted((
     ("sieve-lens", sorted([">=0.26.0", "<1"])),
-    ("sieve-redact", sorted([">=0.13.0", "<1"])),
-    ("sieve-crowd", sorted([">=0.10.0", "<1"])),
+    ("sieve-redact", sorted([">=0.14.0", "<1"])),
+    ("sieve-crowd", sorted([">=0.11.0", "<1"])),
     ("sieve-tray", sorted([">=2.33.0", "<3"])),
 ))
 
@@ -63,8 +73,21 @@ class TestInstalledWheel(unittest.TestCase):
         cls.wheel = wheels[0]
         cls.venv_dir = base / "venv"
         venv.create(cls.venv_dir, with_pip=True)
+        python = cls.venv_python()
+        # the tray wheel first, the engines after it: the tray wheel
+        # carries copies of the redact and the crowd modules at the
+        # same top-level paths, and the engines' own files have to be
+        # the ones left on disk (see the module docstring)
         subprocess.run(
-            [cls.venv_python(), "-m", "pip", "install", str(cls.wheel)],
+            [python, "-m", "pip", "install", str(cls.wheel),
+             "--no-deps"],
+            check=True, capture_output=True, timeout=1200)
+        subprocess.run(
+            [python, "-m", "pip", "install", "sieve-tray>=2.33.0,<3"],
+            check=True, capture_output=True, timeout=1200)
+        subprocess.run(
+            [python, "-m", "pip", "install", "sieve-lens>=0.26.0,<1",
+             "sieve-redact>=0.14.0,<1", "sieve-crowd>=0.11.0,<1"],
             check=True, capture_output=True, timeout=1200)
 
     @classmethod
@@ -96,8 +119,8 @@ class TestInstalledWheel(unittest.TestCase):
             capture_output=True, encoding="utf-8", timeout=300)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
 
-    def test_both_scenarios_match_the_fixed_bytes_in_both_languages(self):
-        for scenario_id in ("first-3-minutes", "pre-publication-check"):
+    def test_every_scenario_matches_the_fixed_bytes_in_both_languages(self):
+        for scenario_id in scenarios.scenario_ids():
             for lang in ("ja", "en"):
                 with self.subTest(scenario=scenario_id, lang=lang):
                     out = Path(self._tmp.name) / "runs" / (

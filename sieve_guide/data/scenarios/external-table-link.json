@@ -1,0 +1,31 @@
+{
+  "id": "external-table-link",
+  "title": {"ja": "外部の表との突き合わせ", "en": "Matching against an external table"},
+  "sample": "linkage",
+  "minutes": 3,
+  "steps": [
+    {"kind": "say", "key": "intro"},
+    {"kind": "run", "engine": "crowd",
+     "args": ["link", "--table", "{sample}/public.csv",
+              "--external", "{sample}/external.csv",
+              "--on", "age", "--on", "zip",
+              "-c", "{sample}/config.json",
+              "--findings-json", "{findings}"],
+     "title": "link.title", "desc": "link.desc"},
+    {"kind": "check", "key": "public_records", "equals": 4,
+     "label": "check.public"},
+    {"kind": "check", "key": "external_records", "equals": 4,
+     "label": "check.external"},
+    {"kind": "check", "key": "matches.zero", "equals": 1,
+     "label": "check.zero"},
+    {"kind": "check", "key": "matches.one", "equals": 1,
+     "label": "check.one"},
+    {"kind": "check", "key": "matches.two_or_more", "equals": 2,
+     "label": "check.multi"},
+    {"kind": "check", "key": "one_match_permille", "equals": 250,
+     "label": "check.rate"},
+    {"kind": "check", "key": "leave_one_out.0.single_match", "equals": 1,
+     "label": "check.leave-one-out"},
+    {"kind": "say", "key": "summary"}
+  ]
+}

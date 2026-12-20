@@ -1,0 +1,15 @@
+{
+  "title": "Matching against an external table",
+  "about": "Join the published table with the table someone outside holds, and read the match counts. The originals never change.",
+  "intro": "The run joins the published table public.csv with the external table external.csv on the two columns age and zip. The share of external rows that hit exactly one published row (per mille) and the counts without one column show how the join re-identifies. The tables are fictional.",
+  "link.title": "Join (Crowd)",
+  "link.desc": "The run joins public.csv with external.csv under the generalization the config carries: the rows that hit no published row, exactly one, or two or more.",
+  "check.public": "the rows of the published table",
+  "check.external": "the rows of the external table",
+  "check.zero": "the external rows that hit nothing",
+  "check.one": "the external rows that hit exactly one row",
+  "check.multi": "the external rows that hit two or more rows",
+  "check.rate": "the single-match share (per mille)",
+  "check.leave-one-out": "the single matches without age",
+  "summary": "Of the 4 external rows, 1 hits exactly one published row (250 per mille), 2 hit two or more, and 1 hits nothing. An external row with a single match can be re-identified through the join; the leave_one_out counts show whether the match survives without one column."
+}

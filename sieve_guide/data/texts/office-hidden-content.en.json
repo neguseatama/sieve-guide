@@ -1,0 +1,18 @@
+{
+  "title": "Hidden content in an Office document",
+  "about": "Run the observation and the masking on the bundled fictional Word document, in order. The originals never change.",
+  "intro": "The bundled sample office/ rides into a new folder, the run observes memo.docx first, then masks it. The document is fictional, so what can be printed is printed as it is.",
+  "lens.title": "Observe (Lens)",
+  "lens.desc": "The run observes memo.docx. One comment and the two author properties hide under the body; their evidence appears in the diagnostics.",
+  "check.parse": "the parsed document (H1)",
+  "check.comment": "the comment's evidence",
+  "check.property": "the properties' evidence",
+  "redact.title": "Mask (Redact)",
+  "redact.desc": "The run masks memo.docx with two rules: the names and the phones turn into one symbol per value, the comment comes out, and the properties are emptied. The footnote's name takes the same symbol.",
+  "check.redactions": "the replacement total",
+  "check.comments": "the comments removed",
+  "check.properties": "the properties emptied",
+  "show.title": "Before and after",
+  "show.desc": "memo.docx is a Word document, so the run prints the file sizes before and after instead of the body.",
+  "next": "What to try next: sieve-guide list shows the other scenario; each tool's README carries every call shape this run used."
+}

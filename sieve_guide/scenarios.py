@@ -41,6 +41,13 @@ def set_data_root(root) -> None:
     _DATA = Path(root)
 
 
+def sample_folder(scenario: dict) -> str:
+    """The sample folder the scenario reads, under ``data/sample/``:
+    the header's ``sample`` value; the scenarios without one read the
+    ``welcome`` folder."""
+    return scenario.get("sample", "welcome")
+
+
 def scenario_ids() -> list:
     """The scenario ids, sorted (the closed bundled set)."""
     root = data_root() / "scenarios"
