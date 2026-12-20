@@ -1,0 +1,34 @@
+{
+ "first-3-minutes": {
+  "memo.md": "60b2df3f0525be7f822d87e04cd38f12e64217955744c5953ac923379d826f88",
+  "notes-masked/a.txt": "43f1823f1413bfe393ac59d74323523aaa53827de4bc3b942ade25d938a1b9c0",
+  "notes-masked/b.txt": "6243186f1ae6131182783e9ddd68008e156d3e13d7e0e94824f8b46ff76ca321",
+  "notes-masked/sub/c.md": "578d13bb1ba2f989f4a33541eb23a5bbca984e9ddaad38c710d8729192f5ffc0",
+  "notes-masked/sub/鈴木一郎の予定.md": "79ff70d7c44f0bbac332ede553089251625c49af81473264608781678a137cb6",
+  "notes/.obsidian/x.md": "f76db5b6d6e40c0428f785b3a75879f9a04a63f14ca396c0874bdf0a9813033d",
+  "notes/a.txt": "a84ccf6f65c7df8a6a5a4af5c47db8a25242c6e5de7523e200642c30665ffa0e",
+  "notes/b.txt": "b39ba9093ffa1b1af1d5511d7f0430eaa2e4b502e00dee6a66e032801d6dff9e",
+  "notes/img.png": "ca9b3f6a5185b96230396dca88491d802b92f983593f1c02f1c483ac67cca1ba",
+  "notes/sub/c.md": "4d08bf1e5a753f0412d9250c1ea4508e52d86219c60d613357413764527a3cf7",
+  "notes/sub/鈴木一郎の予定.md": "79ff70d7c44f0bbac332ede553089251625c49af81473264608781678a137cb6",
+  "tables/config.json": "92d6161279bac14a4a543f7096f553e3ce163a58c6fab1c485bb3e74ae32bb9e",
+  "tables/people.csv": "cf32626e9b45317efad3a35a8ff3721bd3b3dfe876422034a124d18774a289e9"
+ },
+ "pre-publication-check": {
+  "handoff/manifest-receipt.json": "b09fd5852dc5f9187509b63c02418bb261355a465b203b1622165cf1c2ae9c17",
+  "memo.md": "60b2df3f0525be7f822d87e04cd38f12e64217955744c5953ac923379d826f88",
+  "notes-masked/a.txt": "43f1823f1413bfe393ac59d74323523aaa53827de4bc3b942ade25d938a1b9c0",
+  "notes-masked/b.txt": "6243186f1ae6131182783e9ddd68008e156d3e13d7e0e94824f8b46ff76ca321",
+  "notes-masked/sub/c.md": "578d13bb1ba2f989f4a33541eb23a5bbca984e9ddaad38c710d8729192f5ffc0",
+  "notes-masked/sub/鈴木一郎の予定.md": "79ff70d7c44f0bbac332ede553089251625c49af81473264608781678a137cb6",
+  "notes/.obsidian/x.md": "f76db5b6d6e40c0428f785b3a75879f9a04a63f14ca396c0874bdf0a9813033d",
+  "notes/a.txt": "a84ccf6f65c7df8a6a5a4af5c47db8a25242c6e5de7523e200642c30665ffa0e",
+  "notes/b.txt": "b39ba9093ffa1b1af1d5511d7f0430eaa2e4b502e00dee6a66e032801d6dff9e",
+  "notes/img.png": "ca9b3f6a5185b96230396dca88491d802b92f983593f1c02f1c483ac67cca1ba",
+  "notes/sub/c.md": "4d08bf1e5a753f0412d9250c1ea4508e52d86219c60d613357413764527a3cf7",
+  "notes/sub/鈴木一郎の予定.md": "79ff70d7c44f0bbac332ede553089251625c49af81473264608781678a137cb6",
+  "tables/config.json": "92d6161279bac14a4a543f7096f553e3ce163a58c6fab1c485bb3e74ae32bb9e",
+  "tables/people-anonymized.csv": "b58249febc35c4feb6f6bfe1632aab92ca802c611759d31138d8ae040061500e",
+  "tables/people.csv": "cf32626e9b45317efad3a35a8ff3721bd3b3dfe876422034a124d18774a289e9"
+ }
+}

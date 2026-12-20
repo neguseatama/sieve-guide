@@ -1,0 +1,32 @@
+{
+  "id": "first-3-minutes",
+  "title": {"ja": "はじめの 3 分", "en": "First 3 minutes"},
+  "minutes": 3,
+  "steps": [
+    {"kind": "say", "key": "intro"},
+    {"kind": "run", "engine": "lens",
+     "args": ["{sample}/memo.md"],
+     "title": "lens.title", "desc": "lens.desc"},
+    {"kind": "check", "key": "h_states.H5", "equals": 1,
+     "label": "check.comment"},
+    {"kind": "run", "engine": "redact",
+     "args": ["{sample}/notes", "-o", "{out}/notes-masked",
+              "--rule", "鈴木一郎:{redact.mode.same-value}",
+              "--builtin", "phone-jp:{redact.mode.same-value}"],
+     "title": "redact.title", "desc": "redact.desc"},
+    {"kind": "check", "key": "totals.files", "equals": 4,
+     "label": "check.files"},
+    {"kind": "check", "key": "totals.redactions", "equals": 7,
+     "label": "check.redactions"},
+    {"kind": "check", "key": "totals.skipped_files", "equals": 1,
+     "label": "check.skipped"},
+    {"kind": "check", "key": "totals.skipped_hidden_dirs", "equals": 1,
+     "label": "check.hidden"},
+    {"kind": "check", "key": "totals.name_matches", "equals": 1,
+     "label": "check.names"},
+    {"kind": "show", "file": "notes/a.txt",
+     "output": "{out}/notes-masked/a.txt",
+     "title": "show.title", "desc": "show.desc"},
+    {"kind": "say", "key": "next"}
+  ]
+}

@@ -1,0 +1,11 @@
+NOTICE
+======
+
+The bundled sample files
+
+  sieve_guide/data/sample/welcome/tables/people.csv
+  sieve_guide/data/sample/welcome/tables/config.json
+
+ride as the fictional examples from the Sieve Crowd repository's
+examples/ folder (https://github.com/neguseatama/sieve-crowd).  The
+table is fictional: its columns and rows carry no real person.

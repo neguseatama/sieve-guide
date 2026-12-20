@@ -1,0 +1,8 @@
+# the sdist carries the tests and their data files: the test run on
+# the sdist must stand on its own (the tools/ directory stays out,
+# so the public-text suite skips there)
+include tests/expected_outputs.json
+include tests/public_text_baseline.json
+# the sample's hidden folder rides the same rule: a plain star does
+# not match a dotted name, so the data tree rides as a whole
+recursive-include sieve_guide/data *

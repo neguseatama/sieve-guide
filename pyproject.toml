@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sieve-guide"
+dynamic = ["version"]
+description = "Sieve-Guide: the tutorial that runs the Sieve engines on the bundled fictional samples, step by step"
+readme = "README.md"
+authors = [{ name = "Kai IWASAKI" }]
+license = { text = "MIT" }
+requires-python = ">=3.10"
+# the runtime dependencies: the engines carry the observation, the
+# masking, the anonymization and the seal.  The lens floor is the
+# release that observes the Markdown inline comments (the first
+# scenario counts one comment; the 0.25.0 wheel reports none there,
+# measured).  The redact and the crowd floors are the releases whose
+# totals and findings the scenarios fix.  The tray floor is the
+# release whose manifest command carries the seal receipt shape the
+# final step reads (measured on 2.32.1 too, which carries the same
+# shape; the floor stays at the measured 2.33.0 lane).  The ceilings
+# keep a rewrite of the receipt shapes out of an install of this
+# guide, as the series' other packages do.
+dependencies = [
+    "sieve-lens>=0.26.0,<1",
+    "sieve-redact>=0.13.0,<1",
+    "sieve-crowd>=0.10.0,<1",
+    "sieve-tray>=2.33.0,<3",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Text Processing :: Filters",
+]
+
+[project.optional-dependencies]
+# pytest rides the tests only
+test = ["pytest>=8.0"]
+
+[project.urls]
+Homepage = "https://github.com/neguseatama/sieve-guide"
+Repository = "https://github.com/neguseatama/sieve-guide.git"
+"Bug Tracker" = "https://github.com/neguseatama/sieve-guide/issues"
+
+[project.scripts]
+sieve-guide = "sieve_guide.cli:main"
+
+[tool.setuptools]
+packages = ["sieve_guide"]
+
+[tool.setuptools.package-data]
+# the sample carries a hidden folder (notes/.obsidian/x.md); the
+# glob forms below name it explicitly, because a plain star does not
+# match a dotted name
+sieve_guide = ["data/**/*", "data/**/.*/*", "data/**/.*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "sieve_guide.__version__" }

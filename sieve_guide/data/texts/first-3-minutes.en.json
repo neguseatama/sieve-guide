@@ -1,0 +1,18 @@
+{
+  "title": "First 3 minutes",
+  "about": "Run the observation and the masking on the bundled fictional sample, in order. The originals never change.",
+  "intro": "The bundled sample welcome/ rides into a new folder, the run observes memo.md first, then masks notes/. The sample is fictional, so its bodies are printed as they are.",
+  "lens.title": "Observe (Lens)",
+  "lens.desc": "The run observes memo.md. One inline comment (%%...%%) hides under the visible body.",
+  "check.comment": "the comment's evidence (H5)",
+  "redact.title": "Mask (Redact)",
+  "redact.desc": "The run masks the notes/ folder with two rules: one symbol per name value, one symbol per phone value.",
+  "check.files": "the files processed",
+  "check.redactions": "the replacement total",
+  "check.skipped": "the non-text files skipped",
+  "check.hidden": "the hidden folders skipped",
+  "check.names": "the name matches in the file names",
+  "show.title": "Before and after",
+  "show.desc": "The original line of notes/a.txt and the masked line, side by side.",
+  "next": "What to try next: sieve-guide list shows the other scenario; each tool's README carries every call shape this run used."
+}

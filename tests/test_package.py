@@ -1,0 +1,112 @@
+"""The distribution test: the wheel installs into a fresh venv outside
+the repository, both scenarios run in both languages, every file of
+the output folders matches the fixed sha256 list, and the wheel
+metadata carries the declared dependencies."""
+
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+import venv
+from pathlib import Path
+
+_ROOT = Path(__file__).resolve().parent.parent
+
+_EXPECTED = json.loads(
+    (_ROOT / "tests" / "expected_outputs.json").read_text(
+        encoding="utf-8"))
+
+def _normalized_requires(lines) -> list:
+    """The declared dependencies as (name, sorted specifiers) - the
+    metadata layer may reorder the version specifiers."""
+    import re
+    rows = []
+    for line in lines:
+        name = re.split(r"[<>=!~]", line, 1)[0]
+        parts = re.findall(r"[<>=!~]+[^,;]+", line)
+        rows.append((name.strip(), sorted(part.strip() for part in parts)))
+    return sorted(rows)
+
+
+_REQUIRES_DIST = sorted((
+    ("sieve-lens", sorted([">=0.26.0", "<1"])),
+    ("sieve-redact", sorted([">=0.13.0", "<1"])),
+    ("sieve-crowd", sorted([">=0.10.0", "<1"])),
+    ("sieve-tray", sorted([">=2.33.0", "<3"])),
+))
+
+
+def _tree(root: Path) -> dict:
+    files = {}
+    for path in sorted(Path(root).rglob("*")):
+        if path.is_file():
+            rel = path.relative_to(root).as_posix()
+            files[rel] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return files
+
+
+class TestInstalledWheel(unittest.TestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        cls._tmp = tempfile.TemporaryDirectory()
+        base = Path(cls._tmp.name)
+        dist = base / "dist"
+        subprocess.run(
+            [sys.executable, "-m", "pip", "wheel", ".", "--no-deps",
+             "-w", str(dist)],
+            cwd=_ROOT, check=True, capture_output=True, timeout=600)
+        wheels = list(dist.glob("sieve_guide-*.whl"))
+        cls.wheel = wheels[0]
+        cls.venv_dir = base / "venv"
+        venv.create(cls.venv_dir, with_pip=True)
+        subprocess.run(
+            [cls.venv_python(), "-m", "pip", "install", str(cls.wheel)],
+            check=True, capture_output=True, timeout=1200)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls._tmp.cleanup()
+
+    @classmethod
+    def venv_python(cls):
+        return str(cls.venv_dir / "bin" / "python")
+
+    def test_the_declared_dependencies(self):
+        proc = subprocess.run(
+            [self.venv_python(), "-c",
+             "import importlib.metadata as m; "
+             "print('\\n'.join(m.metadata('sieve-guide')"
+             ".get_all('Requires-Dist')))"],
+            capture_output=True, text=True, check=True, timeout=120)
+        runtime = [line for line in proc.stdout.splitlines()
+                   if line.strip() and 'extra == "test"' not in line]
+        self.assertEqual(_normalized_requires(runtime), _REQUIRES_DIST)
+
+    def test_self_check_passes_from_the_venv(self):
+        proc = subprocess.run(
+            [self.venv_python(), "-m", "sieve_guide", "--self-check"],
+            capture_output=True, text=True, timeout=300)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
+    def test_both_scenarios_match_the_fixed_bytes_in_both_languages(self):
+        for scenario_id in ("first-3-minutes", "pre-publication-check"):
+            for lang in ("ja", "en"):
+                with self.subTest(scenario=scenario_id, lang=lang):
+                    out = Path(self._tmp.name) / "runs" / (
+                        "%s.%s" % (scenario_id, lang))
+                    proc = subprocess.run(
+                        [self.venv_python(), "-m", "sieve_guide",
+                         "run", scenario_id, "--out", str(out),
+                         "--lang", lang],
+                        capture_output=True, text=True, timeout=1200)
+                    self.assertEqual(proc.returncode, 0,
+                                     proc.stdout[-2000:] + proc.stderr)
+                    self.assertEqual(_tree(out), _EXPECTED[scenario_id])
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
