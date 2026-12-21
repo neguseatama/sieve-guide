@@ -1,6 +1,6 @@
 **English** | [日本語](README.ja.md)
 
-# Sieve-Guide v0.2.0 (sieve-guide)
+# Sieve-Guide v0.2.1 (sieve-guide)
 
 **The tutorial that runs the Sieve engines on the bundled fictional samples, step by step**
 
