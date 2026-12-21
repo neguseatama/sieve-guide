@@ -7,3 +7,6 @@
 # the sample's one binary file (the redact step skips it and the seal
 # lists its bytes): keep it out of any line conversion on purpose
 *.png -text
+# the Word sample rides as bytes too (a zip package; any conversion
+# would change its sha256 and break the byte tests)
+*.docx -text

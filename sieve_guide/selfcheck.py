@@ -59,7 +59,7 @@ def run_self_check(lang=None) -> int:
         findings.extend("%s: %s" % (scenario_id, finding)
                         for finding in scenarios.validate(scenario, vocab))
         _check_texts(scenario, findings)
-        sample_root = root / "sample" / "welcome"
+        sample_root = root / "sample" / scenarios.sample_folder(scenario)
         if not sample_root.is_dir():
             findings.append("%s: the bundled sample folder is missing"
                             % scenario_id)

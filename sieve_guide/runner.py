@@ -90,12 +90,32 @@ def _summary(engine: str, data) -> str:
         mask = data.get("mask", "")
         return "mask=%s states=%s" % (mask, ",".join(active) or "none")
     if engine == "redact":
+        if "docx" in data:
+            # the single-document receipt: the Word fields replace the
+            # folder totals
+            docx = data.get("docx", {})
+            return ("total_redactions=%(total_redactions)s "
+                    "removed_comments=%(removed_comments)s "
+                    "emptied_properties=%(emptied_properties)s"
+                    % {"total_redactions": data.get("total_redactions"),
+                       "removed_comments": docx.get("removed_comments"),
+                       "emptied_properties":
+                           docx.get("emptied_properties")})
         totals = data.get("totals", {})
         return ("files=%(files)s redactions=%(redactions)s "
                 "skipped_files=%(skipped_files)s "
                 "skipped_hidden_dirs=%(skipped_hidden_dirs)s "
                 "name_matches=%(name_matches)s" % totals)
     if engine == "crowd":
+        if "one_match_permille" in data:
+            # the link findings: the join's own counts
+            return ("public_records=%(public_records)s "
+                    "external_records=%(external_records)s "
+                    "one_match_permille=%(one_match_permille)s"
+                    % {"public_records": data.get("public_records"),
+                       "external_records": data.get("external_records"),
+                       "one_match_permille":
+                           data.get("one_match_permille")})
         if "status" in data and "records" in data:
             return ("status=%(status)s records=%(records)s "
                     "classes=%(classes)s smallest_class=%(smallest_class)s "
@@ -192,7 +212,8 @@ def _run_scenario(scenario_id: str, out_dir, lang=None) -> int:
             print(words["run.invalid"] % (scenario_id, finding),
                   file=sys.stderr)
         return 2
-    sample_source = scenarios.data_root() / "sample" / "welcome"
+    sample_source = scenarios.data_root() / "sample" \
+        / scenarios.sample_folder(scenario)
     shutil.copytree(sample_source, out_dir)
     steps = scenario["steps"]
     out = sys.stdout
@@ -243,8 +264,8 @@ def _run_scenario(scenario_id: str, out_dir, lang=None) -> int:
             continue
         if kind == "show":
             _print_step_header(out, index, len(steps), step, text_words)
-            before = scenarios.data_root() / "sample" / "welcome" \
-                / step["file"]
+            before = scenarios.data_root() / "sample" \
+                / scenarios.sample_folder(scenario) / step["file"]
             if step.get("output"):
                 after = Path(engines.resolve_tokens(
                     [step["output"]], sample_root=out_dir,

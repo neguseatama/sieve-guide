@@ -1,6 +1,6 @@
 **English** | [日本語](README.ja.md)
 
-# Sieve-Guide v0.1.0 (sieve-guide)
+# Sieve-Guide v0.2.0 (sieve-guide)
 
 **The tutorial that runs the Sieve engines on the bundled fictional samples, step by step**
 
@@ -18,8 +18,8 @@ pip install sieve-guide
 ```
 
 The runtime dependencies are `sieve-lens>=0.26.0,<1`,
-`sieve-redact>=0.13.0,<1`, `sieve-crowd>=0.10.0,<1` and
-`sieve-tray>=2.33.0,<3` (installed automatically, no extra needed).
+`sieve-redact>=0.14.0,<1`, `sieve-crowd>=0.11.0,<1` and
+`sieve-tray>=2.37.0,<3` (installed automatically, no extra needed).
 Requires Python >= 3.10.
 
 ## The three lines
@@ -47,17 +47,26 @@ sieve-guide --self-check
 | Scenario | Title | Time | Engines |
 | --- | --- | --- | --- |
 | `first-3-minutes` | First 3 minutes | 3 min | lens, redact |
+| `office-hidden-content` | Hidden content in an Office document | 3 min | lens, redact |
 | `pre-publication-check` | Pre-publication check | 10 min | lens, redact, crowd, seal |
+| `external-table-link` | Matching against an external table | 3 min | crowd |
 
 `first-3-minutes` observes the bundled memo (one inline comment
 hides under the visible body), masks the notes folder with two rules
 (one symbol per name value, one symbol per phone value), and prints
-one file before and after. `pre-publication-check` adds the
-anonymization round: the run anonymizes the bundled fictional
-600-row table at k=5 and l=2 (573 rows out), verifies the anonymized
-table (`satisfied`) and the original one (`not_satisfied` - the
-identifier columns survive), and seals the whole output folder into
-one receipt with the whole-folder checksum.
+one file before and after. `office-hidden-content` turns to a Word
+document: the observation reads the comment and the author properties
+out of the diagnostics, and the masking replaces the name and the
+phone in the body and the footnote, removes the comment and empties
+the properties. `pre-publication-check` adds the anonymization round:
+the run anonymizes the bundled fictional 600-row table at k=5 and l=2
+(573 rows out), verifies the anonymized table (`satisfied`) and the
+original one (`not_satisfied` - the identifier columns survive), and
+seals the whole output folder into one receipt with the whole-folder
+checksum. `external-table-link` joins a published table with the
+table someone outside holds: the share of external rows that hit
+exactly one published row (per mille) and the counts without one
+column show how the join re-identifies.
 
 ## The scenario files
 

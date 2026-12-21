@@ -1,0 +1,18 @@
+{
+  "title": "Office 文書の隠れた内容",
+  "about": "同梱の架空の Word 文書で、観測とマスキングを順に動かします。原本は変わりません。",
+  "intro": "同梱のサンプル office/ を新しいフォルダに複製してから、memo.docx を観測し、次にマスキングします。文書は架空なので、表示できる部分はそのまま表示します。",
+  "lens.title": "観測する（Lens）",
+  "lens.desc": "memo.docx を観測します。本文の下に、コメント 1 件と作成者・更新者の 2 つのプロパティが隠れています。この証拠が診断の項に出ます。",
+  "check.parse": "解析の証拠（H1）",
+  "check.comment": "コメントの証拠",
+  "check.property": "プロパティの証拠",
+  "redact.title": "マスキングする（Redact）",
+  "redact.desc": "memo.docx を 2 つの規則で処理します。氏名と電話番号は同じ値に同じ記号で置き換わり、コメントは取り除かれ、プロパティは空になります。脚注の氏名も同じ記号に置き換わります。",
+  "check.redactions": "置換した箇所の合計",
+  "check.comments": "取り除いたコメント",
+  "check.properties": "空にしたプロパティ",
+  "show.title": "前と後を見る",
+  "show.desc": "memo.docx は Word 文書なので中身は表示せず、前後のファイルの大きさを並べます。",
+  "next": "次に試せること: sieve-guide list で別のシナリオを見る。各ツールの README には、ここで動かした呼び出しの全ての形が載っています。"
+}

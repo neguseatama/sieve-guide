@@ -17,7 +17,10 @@ reads lives under `sieve_guide/data/sample/welcome/`.
 ```
 
 The `id` names the file; `minutes` is the time estimate `list`
-prints.
+prints.  The optional `sample` names the folder under
+`sieve_guide/data/sample/` that the scenario reads (`"sample":
+"office"` reads `data/sample/office/`); the scenarios without one
+read the `welcome` folder.
 
 ## The step kinds (a closed set)
 

@@ -19,13 +19,37 @@ _EXPECTED = json.loads(
     (_ROOT / "tests" / "expected_outputs.json").read_text(
         encoding="utf-8"))
 
+# the seal receipt's own version fields: the tray release stamps its
+# version into tool.version, and the receipt's digest covers that
+# field, so both move with a tray update while every other byte of
+# the receipt stays fixed.  The fixed-bytes comparison holds them
+# out (both _tree helpers in the tests do the same).
+_VERSIONED_RECEIPT = "handoff/manifest-receipt.json"
+
+
+def _fixed_bytes(path: Path, rel: str) -> bytes:
+    """One file's bytes for the fixed comparison: the file's own
+    bytes, with the versioned receipt's tool.version and digest held
+    out (the rest of the receipt stays fixed)."""
+    data = path.read_bytes()
+    if rel == _VERSIONED_RECEIPT:
+        payload = json.loads(data.decode("utf-8"))
+        payload.pop("digest", None)
+        tool = payload.get("tool")
+        if isinstance(tool, dict):
+            tool.pop("version", None)
+        data = json.dumps(payload, ensure_ascii=False, sort_keys=True,
+                          separators=(",", ":")).encode("utf-8")
+    return data
+
 
 def _tree(root: Path) -> dict:
     files = {}
     for path in sorted(Path(root).rglob("*")):
         if path.is_file():
             rel = path.relative_to(root).as_posix()
-            files[rel] = hashlib.sha256(path.read_bytes()).hexdigest()
+            files[rel] = hashlib.sha256(
+                _fixed_bytes(path, rel)).hexdigest()
     return files
 
 
@@ -45,6 +69,30 @@ class TestRuns(unittest.TestCase):
             self.assertEqual(_tree(Path(tmp) / "out"),
                              _EXPECTED["pre-publication-check"])
 
+    def test_the_office_scenario_matches_the_fixed_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(run_scenario("office-hidden-content",
+                                          Path(tmp) / "out"), 0)
+            self.assertEqual(_tree(Path(tmp) / "out"),
+                             _EXPECTED["office-hidden-content"])
+
+    def test_the_link_scenario_matches_the_fixed_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(run_scenario("external-table-link",
+                                          Path(tmp) / "out"), 0)
+            self.assertEqual(_tree(Path(tmp) / "out"),
+                             _EXPECTED["external-table-link"])
+
+    def test_the_new_scenarios_repeat_the_same_bytes(self):
+        for scenario_id in ("office-hidden-content",
+                            "external-table-link"):
+            with tempfile.TemporaryDirectory() as tmp:
+                first = Path(tmp) / "one"
+                second = Path(tmp) / "two"
+                self.assertEqual(run_scenario(scenario_id, first), 0)
+                self.assertEqual(run_scenario(scenario_id, second), 0)
+                self.assertEqual(_tree(first), _tree(second), scenario_id)
+
     def test_the_same_input_reads_the_same_bytes(self):
         with tempfile.TemporaryDirectory() as tmp:
             first = Path(tmp) / "one"
@@ -62,6 +110,18 @@ class TestRuns(unittest.TestCase):
             self.assertEqual(run_scenario("first-3-minutes", en,
                                           lang="en"), 0)
             self.assertEqual(_tree(ja), _tree(en))
+
+    def test_the_new_scenarios_write_the_same_files_in_both_languages(self):
+        for scenario_id in ("office-hidden-content",
+                            "external-table-link"):
+            with tempfile.TemporaryDirectory() as tmp:
+                ja = Path(tmp) / "ja"
+                en = Path(tmp) / "en"
+                self.assertEqual(run_scenario(scenario_id, ja,
+                                              lang="ja"), 0)
+                self.assertEqual(run_scenario(scenario_id, en,
+                                              lang="en"), 0)
+                self.assertEqual(_tree(ja), _tree(en), scenario_id)
 
     def test_an_existing_folder_exits_2_and_writes_nothing(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -135,6 +195,12 @@ class TestCommandLine(unittest.TestCase):
         self.assertIn("first-3-minutes", proc.stdout)
         self.assertIn("pre-publication-check", proc.stdout)
 
+    def test_list_shows_the_new_ids(self):
+        proc = self._run("list")
+        self.assertEqual(proc.returncode, 0)
+        self.assertIn("office-hidden-content", proc.stdout)
+        self.assertIn("external-table-link", proc.stdout)
+
     def test_show_prints_the_call_shapes_without_running(self):
         proc = self._run("show", "first-3-minutes")
         self.assertEqual(proc.returncode, 0)
@@ -153,6 +219,17 @@ class TestCommandLine(unittest.TestCase):
         self.assertNotIn("{crowd.status.satisfied}", proc.stdout)
         self.assertNotIn("{crowd.status.not-satisfied}", proc.stdout)
         self.assertNotIn("{seal.kind.manifest}", proc.stdout)
+
+    def test_show_prints_the_new_calls(self):
+        proc = self._run("show", "office-hidden-content")
+        self.assertEqual(proc.returncode, 0)
+        self.assertIn("memo.docx", proc.stdout)
+        self.assertIn("memo-masked.docx", proc.stdout)
+        proc = self._run("show", "external-table-link")
+        self.assertEqual(proc.returncode, 0)
+        self.assertIn("link", proc.stdout)
+        self.assertIn("public.csv", proc.stdout)
+        self.assertIn("one_match_permille == 250", proc.stdout)
 
     def test_run_with_an_existing_folder_exits_2(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,4 +1,9 @@
 {
+ "external-table-link": {
+  "config.json": "92d6161279bac14a4a543f7096f553e3ce163a58c6fab1c485bb3e74ae32bb9e",
+  "external.csv": "f815b7aa7fd3699615ec33d20192cd7d27ce5b1576d9a1d9dd2011550c1bb9c8",
+  "public.csv": "8e4ccac31b36e1db37a8e183f01c22a65bf9d19bb7b7334d17d1f45c810248e1"
+ },
  "first-3-minutes": {
   "memo.md": "60b2df3f0525be7f822d87e04cd38f12e64217955744c5953ac923379d826f88",
   "notes-masked/a.txt": "43f1823f1413bfe393ac59d74323523aaa53827de4bc3b942ade25d938a1b9c0",
@@ -14,8 +19,12 @@
   "tables/config.json": "92d6161279bac14a4a543f7096f553e3ce163a58c6fab1c485bb3e74ae32bb9e",
   "tables/people.csv": "cf32626e9b45317efad3a35a8ff3721bd3b3dfe876422034a124d18774a289e9"
  },
+ "office-hidden-content": {
+  "memo-masked.docx": "6a6e19669a4633a4d708a4ba8bdbef8c59a645ce145396ed9b9214c6ca124a82",
+  "memo.docx": "b681958ae02e993ceeb89ec2fc789ce73cd1df1334fc8a6c515753fe3495b8e0"
+ },
  "pre-publication-check": {
-  "handoff/manifest-receipt.json": "b09fd5852dc5f9187509b63c02418bb261355a465b203b1622165cf1c2ae9c17",
+  "handoff/manifest-receipt.json": "7031c3997ae8628f292d7561ec1fc9a87b79cf3409b4c4f38c2e59e3bced849b",
   "memo.md": "60b2df3f0525be7f822d87e04cd38f12e64217955744c5953ac923379d826f88",
   "notes-masked/a.txt": "43f1823f1413bfe393ac59d74323523aaa53827de4bc3b942ade25d938a1b9c0",
   "notes-masked/b.txt": "6243186f1ae6131182783e9ddd68008e156d3e13d7e0e94824f8b46ff76ca321",

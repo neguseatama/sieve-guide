@@ -1,0 +1,33 @@
+{
+  "id": "office-hidden-content",
+  "title": {"ja": "Office 文書の隠れた内容", "en": "Hidden content in an Office document"},
+  "sample": "office",
+  "minutes": 3,
+  "steps": [
+    {"kind": "say", "key": "intro"},
+    {"kind": "run", "engine": "lens",
+     "args": ["{sample}/memo.docx"],
+     "title": "lens.title", "desc": "lens.desc"},
+    {"kind": "check", "key": "h_states.H1", "equals": 1,
+     "label": "check.parse"},
+    {"kind": "check", "key": "diagnostics.docx_comment", "equals": 1,
+     "label": "check.comment"},
+    {"kind": "check", "key": "diagnostics.docx_property", "equals": 2,
+     "label": "check.property"},
+    {"kind": "run", "engine": "redact",
+     "args": ["{sample}/memo.docx", "-o", "{out}/memo-masked.docx",
+              "--rule", "鈴木一郎:{redact.mode.same-value}",
+              "--builtin", "phone-jp:{redact.mode.same-value}"],
+     "title": "redact.title", "desc": "redact.desc"},
+    {"kind": "check", "key": "total_redactions", "equals": 3,
+     "label": "check.redactions"},
+    {"kind": "check", "key": "docx.removed_comments", "equals": 1,
+     "label": "check.comments"},
+    {"kind": "check", "key": "docx.emptied_properties", "equals": 2,
+     "label": "check.properties"},
+    {"kind": "show", "file": "memo.docx",
+     "output": "{out}/memo-masked.docx",
+     "title": "show.title", "desc": "show.desc"},
+    {"kind": "say", "key": "next"}
+  ]
+}

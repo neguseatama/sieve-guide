@@ -29,10 +29,24 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Install the guide and the test dependencies
+      # the install stays off the pip cache and writes pip's install
+      # reports, so the job's log carries every downloaded wheel's
+      # origin URL and sha256 digest.  The tray wheel goes first: it
+      # carries copies of the redact and the crowd modules at the same
+      # top-level paths, and the engines' own files have to be the
+      # ones left on disk (the same order the wheel smoke test uses).
+      - name: Install the guide and the engines
         run: |
           python -m pip install --upgrade pip
-          pip install ".[test]"
+          pip install --no-cache-dir --report pip-report-tray.json "sieve-tray>=2.37.0,<3"
+          pip install --no-cache-dir --report pip-report.json ".[test]"
+
+      # the engines must satisfy the guide's declared requirements and
+      # carry the features the scenarios read (crowd link, redact
+      # docx); a mismatch stops the job as an environment problem,
+      # before the tests can present it as a scenario failure
+      - name: Engine environment check
+        run: python tools/check_engines.py --report pip-report-tray.json --report pip-report.json
 
       - name: Run tests
         run: python -m pytest -v
@@ -47,7 +61,8 @@ jobs:
           python -m build --wheel --sdist
           python -m venv smoke-venv
           smoke-venv/bin/python -m pip install --upgrade pip
-          smoke-venv/bin/python -m pip install dist/*.whl
+          smoke-venv/bin/python -m pip install --no-cache-dir "sieve-tray>=2.37.0,<3"
+          smoke-venv/bin/python -m pip install --no-cache-dir dist/*.whl
           smoke-venv/bin/sieve-guide --self-check
           smoke-venv/bin/sieve-guide run first-3-minutes --out smoke-run --lang ja
 

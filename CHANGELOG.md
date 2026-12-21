@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## [0.2.0] - 2026-12-21
+
+- Added: the office-hidden-content scenario observes the bundled Word memo (the comment and the author properties show up in the diagnostics) and masks it (the comment is removed, the properties are emptied, the body and the footnote carry one symbol per value).
+- Added: the external-table-link scenario joins the bundled published table with the bundled external table and reads the single-match share (per mille), the match counts and the leave-one-out counts.
+- Added: a scenario can name its own sample folder (the header's `sample` value; the scenarios without one read `welcome` as before).
+- Changed: the dependency floors rise to sieve-redact 0.14.0 (the Word masking), sieve-crowd 0.11.0 (the link audit) and sieve-tray 2.37.0 (the release whose bundled engine copies carry both).
+- Fixed: the pre-publication check's pinned bytes survive a tray update (the receipt's version stamp and the digest that covers it stay out of the byte comparison).
+
 ## [0.1.1] - 2026-12-20
 
 - Fixed: the pre-publication check's Japanese words say 処理記録 where they said the Chinese-style 収据, and the seal step's words follow the Tray's own Japanese screen (the page and the button say ファイル一覧を書き出す), so no simplified-Chinese character or Chinese-style word rides the bundled Japanese.
