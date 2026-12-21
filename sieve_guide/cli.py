@@ -26,8 +26,14 @@ def build_parser() -> argparse.ArgumentParser:
                              "environment's locale)")
 
     def _with_lang(sub_parser):
+        # the subcommand's --lang carries no default (SUPPRESS):
+        # argparse parses the subcommand's words into their own
+        # namespace and copies the values back, so a None default here
+        # would erase the --lang read before the subcommand.  SUPPRESS
+        # keeps that value when the subcommand's own flag is absent;
+        # a value written after the subcommand overwrites it.
         sub_parser.add_argument("--lang", choices=i18n.LANGS,
-                                default=None, metavar="LANG",
+                                default=argparse.SUPPRESS, metavar="LANG",
                                 help="the display language (default: the "
                                      "environment's locale)")
         return sub_parser
