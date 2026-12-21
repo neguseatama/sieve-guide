@@ -1,6 +1,6 @@
 [English](README.md) | **日本語**
 
-# Sieve-Guide v0.2.0 (sieve-guide)
+# Sieve-Guide v0.2.1 (sieve-guide)
 
 **同梱の架空のサンプルで、Sieve のエンジンを手順どおりに動かして体験するチュートリアル**
 

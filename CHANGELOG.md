@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [0.2.1] - 2026-12-21
+
+- Fixed: `--lang` written before the subcommand now selects the display language (`sieve-guide --lang ja list` reads Japanese, like `sieve-guide list --lang ja`); `show` and `run` follow the same rule.
+- Fixed: when `--lang` stands in both positions, the one after the subcommand wins; with no `--lang` at all, the environment's locale decides as before.
+- Added: the distribution test checks the language choice for the three commands in both flag positions and both languages on the installed wheel.
+
 ## [0.2.0] - 2026-12-21
 
 - Added: the office-hidden-content scenario observes the bundled Word memo (the comment and the author properties show up in the diagnostics) and masks it (the comment is removed, the properties are emptied, the body and the footnote carry one symbol per value).
