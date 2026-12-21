@@ -19,17 +19,19 @@ requires-python = ">=3.10"
 # the footnote out of the receipt; the 0.13.0 wheel reports no Word
 # support, measured).  The crowd floor is the release whose link
 # audit the join scenario reads (the 0.10.0 wheel has no link command,
-# measured).  The tray floor is the release whose manifest command
-# carries the seal receipt shape the final step reads (measured on
-# 2.32.1 too, which carries the same shape; the floor stays at the
-# measured 2.33.0 lane).  The ceilings keep a rewrite of the receipt
+# measured).  The tray floor is the release whose bundled engine
+# copies carry the Word masking and the link audit (the tray wheel
+# bundles copies of the redact and the crowd modules at the same
+# top-level paths, and 2.36.0 and earlier bundle older ones there,
+# measured) and whose manifest command carries the seal receipt shape
+# the final step reads.  The ceilings keep a rewrite of the receipt
 # shapes out of an install of this guide, as the series' other
 # packages do.
 dependencies = [
     "sieve-lens>=0.26.0,<1",
     "sieve-redact>=0.14.0,<1",
     "sieve-crowd>=0.11.0,<1",
-    "sieve-tray>=2.33.0,<3",
+    "sieve-tray>=2.37.0,<3",
 ]
 classifiers = [
     "Development Status :: 3 - Alpha",

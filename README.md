@@ -19,7 +19,7 @@ pip install sieve-guide
 
 The runtime dependencies are `sieve-lens>=0.26.0,<1`,
 `sieve-redact>=0.14.0,<1`, `sieve-crowd>=0.11.0,<1` and
-`sieve-tray>=2.33.0,<3` (installed automatically, no extra needed).
+`sieve-tray>=2.37.0,<3` (installed automatically, no extra needed).
 Requires Python >= 3.10.
 
 ## The three lines

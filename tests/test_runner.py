@@ -19,13 +19,37 @@ _EXPECTED = json.loads(
     (_ROOT / "tests" / "expected_outputs.json").read_text(
         encoding="utf-8"))
 
+# the seal receipt's own version fields: the tray release stamps its
+# version into tool.version, and the receipt's digest covers that
+# field, so both move with a tray update while every other byte of
+# the receipt stays fixed.  The fixed-bytes comparison holds them
+# out (both _tree helpers in the tests do the same).
+_VERSIONED_RECEIPT = "handoff/manifest-receipt.json"
+
+
+def _fixed_bytes(path: Path, rel: str) -> bytes:
+    """One file's bytes for the fixed comparison: the file's own
+    bytes, with the versioned receipt's tool.version and digest held
+    out (the rest of the receipt stays fixed)."""
+    data = path.read_bytes()
+    if rel == _VERSIONED_RECEIPT:
+        payload = json.loads(data.decode("utf-8"))
+        payload.pop("digest", None)
+        tool = payload.get("tool")
+        if isinstance(tool, dict):
+            tool.pop("version", None)
+        data = json.dumps(payload, ensure_ascii=False, sort_keys=True,
+                          separators=(",", ":")).encode("utf-8")
+    return data
+
 
 def _tree(root: Path) -> dict:
     files = {}
     for path in sorted(Path(root).rglob("*")):
         if path.is_file():
             rel = path.relative_to(root).as_posix()
-            files[rel] = hashlib.sha256(path.read_bytes()).hexdigest()
+            files[rel] = hashlib.sha256(
+                _fixed_bytes(path, rel)).hexdigest()
     return files
 
 

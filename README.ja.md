@@ -10,7 +10,7 @@ Sieve-Guide は Sieve シリーズの小さなコマンドラインのチュー�
 pip install sieve-guide
 ```
 
-実行時の依存は `sieve-lens>=0.26.0,<1`、`sieve-redact>=0.14.0,<1`、`sieve-crowd>=0.11.0,<1`、`sieve-tray>=2.33.0,<3`（自動で入ります。extras なし）。Python は 3.10 以降。
+実行時の依存は `sieve-lens>=0.26.0,<1`、`sieve-redact>=0.14.0,<1`、`sieve-crowd>=0.11.0,<1`、`sieve-tray>=2.37.0,<3`（自動で入ります。extras なし）。Python は 3.10 以降。
 
 ## 3 行の例
 

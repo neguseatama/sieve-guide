@@ -38,7 +38,7 @@ jobs:
       - name: Install the guide and the engines
         run: |
           python -m pip install --upgrade pip
-          pip install --no-cache-dir --report pip-report-tray.json "sieve-tray>=2.33.0,<3"
+          pip install --no-cache-dir --report pip-report-tray.json "sieve-tray>=2.37.0,<3"
           pip install --no-cache-dir --report pip-report.json ".[test]"
 
       # the engines must satisfy the guide's declared requirements and
@@ -61,7 +61,7 @@ jobs:
           python -m build --wheel --sdist
           python -m venv smoke-venv
           smoke-venv/bin/python -m pip install --upgrade pip
-          smoke-venv/bin/python -m pip install --no-cache-dir "sieve-tray>=2.33.0,<3"
+          smoke-venv/bin/python -m pip install --no-cache-dir "sieve-tray>=2.37.0,<3"
           smoke-venv/bin/python -m pip install --no-cache-dir dist/*.whl
           smoke-venv/bin/sieve-guide --self-check
           smoke-venv/bin/sieve-guide run first-3-minutes --out smoke-run --lang ja
